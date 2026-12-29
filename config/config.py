@@ -1,14 +1,30 @@
-# config.py
+import os
+from pathlib import Path
 
-# Path to the chromedriver executable
-CHROMEDRIVER_PATH = "D:/python/botn/chromedriver.exe"
+ROOT = Path(__file__).resolve().parent.parent
 
-USERNAME = "8001"
-PASSWORD = "vici500"
+CHROMEDRIVER_PATH = os.getenv(
+    "CHROMEDRIVER_PATH",
+    str(ROOT / "driver" / "chromedriver.exe"),
+)
 
-# URL to be used
-URL = "https://acesolutions2.avatarpro.co.uk/agc/vicidial.php"
+USERNAME = os.getenv("VICIDIAL_USERNAME", "")
+PASSWORD = os.getenv("VICIDIAL_PASSWORD", "")
 
-CALLDEAD = "https://acesolutions2.avatarpro.co.uk/agc/images/agc_live_call_DEAD.gif"
-CALLON = "https://acesolutions2.avatarpro.co.uk/agc/images/agc_live_call_ON.gif"
-CALLOFF = "https://acesolutions2.avatarpro.co.uk/agc/images/agc_live_call_OFF.gif"
+URL = os.getenv(
+    "VICIDIAL_URL",
+    "https://acesolutions2.avatarpro.co.uk/agc/vicidial.php",
+)
+
+CALLDEAD = os.getenv(
+    "VICIDIAL_CALL_DEAD",
+    "https://acesolutions2.avatarpro.co.uk/agc/images/agc_live_call_DEAD.gif",
+)
+CALLON = os.getenv(
+    "VICIDIAL_CALL_ON",
+    "https://acesolutions2.avatarpro.co.uk/agc/images/agc_live_call_ON.gif",
+)
+CALLOFF = os.getenv(
+    "VICIDIAL_CALL_OFF",
+    "https://acesolutions2.avatarpro.co.uk/agc/images/agc_live_call_OFF.gif",
+)
